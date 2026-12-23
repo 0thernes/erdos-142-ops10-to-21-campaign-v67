@@ -1,0 +1,14 @@
+.lake/
+build/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.olean
+*.ilean
+*.c
+*.o
+*.trace
+*.hash
+dist/*.log
+paper/build/

@@ -1,0 +1,48 @@
+name: Campaign v67 Zero-Mathlib Lean 4.36.0 & Zero-Float CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-lean-and-oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan & Lean 4.36.0 toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+
+      - name: Build all targets (zero-Mathlib, autoImplicit=false, warningAsError=true)
+        run: lake build
+
+      - name: Audit axioms (VerifyAxioms.lean) and forbid non-standard axioms
+        run: |
+          lake env lean -DwarningAsError=true VerifyAxioms.lean > /tmp/verify_axioms_ci.txt
+          cat /tmp/verify_axioms_ci.txt
+          if grep -E "sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler" /tmp/verify_axioms_ci.txt; then
+            echo "FORBIDDEN AXIOM DETECTED"
+            exit 1
+          fi
+
+      - name: Independent kernel replay via leanchecker --fresh (CampaignV66 + Solution)
+        run: |
+          lake env leanchecker --fresh CampaignV66
+          lake env leanchecker --fresh Solution
+
+      - name: Run zero-float, zero-ast.Div Python oracle & live sorry tamper rejection
+        run: python3 scripts/verify_campaign_v67.py --with-lean
+
+      - name: Verify SHA-256 manifest integrity
+        run: sha256sum -c CHECKSUMS.sha256

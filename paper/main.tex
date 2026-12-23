@@ -1,0 +1,316 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\raggedbottom
+\emergencystretch=1.5em
+\let\origunderscore\_
+\renewcommand{\_}{\origunderscore\allowbreak}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\E}{\mathbb{E}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Zero-Mathlib Formalization of Erd\H{o}s \#142 Operations OP-10--OP-21]{%
+Zero-Mathlib Lean 4.36.0 Formalization Across Thirteen Frontier Operations of Erd\H{o}s Problem \#142:
+Peluse PET $U^3$-Control, Pure-Kernel $c_2(\Z/7\Z)=22$, Golden-Ratio $\F_5^n$ Fourier Energy,
+Lovett Rank Separation, Step-3 BCH, Tier-7 Rankin Constants, and Pure-Integer Entropy}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+Repository: \href{https://github.com/0thernes/erdos-142-ops10-to-21-campaign-v67}{github.com/0thernes/erdos-142-ops10-to-21-campaign-v67}.
+Not peer reviewed. Portions of the Lean~4 tactic engineering, exact-arithmetic oracle scripting, and \LaTeX{} typesetting were produced with AI assistance under the direction, audit, and mathematical verification responsibility of the author; all formal proofs are independently machine-checked by the Lean~4.36.0 kernel and \code{leanchecker --fresh} with standard axioms only.}
+
+\subjclass[2020]{Primary 11B25, 11B30; Secondary 05D10, 11P99, 68V20}
+\keywords{Erd\H{o}s Problem 142, Gowers uniformity norms, polynomial Szemer\'edi theorem, Peluse PET induction, corners problem, partition rank, analytic rank, Baker--Campbell--Hausdorff formula, Rankin lower bounds, Shannon entropy, Lean 4}
+
+\begin{document}
+
+\begin{abstract}
+We present a self-contained, zero-Mathlib, zero-floating-point Lean~4.36.0 formalization suite (15~files, 8{,}838~lines, 326~theorems and lemmas, 65~audited crown declarations, zero~\code{sorry}, zero~\code{native\_decide}, independently replayed via \code{lake env leanchecker --fresh}) targeting thirteen frontier battle operations (\code{OP-10} through \code{OP-21}) surrounding Erd\H{o}s Problem~\#142.
+Across seven unified pillars we machine-check: (1)~all-slope all-order Generalized von Neumann inequalities over $\Z/N\Z$; (2)~a float-free golden-ratio $\Z[\tau]$ Fourier engine over $\F_5^n$ proving Gowers's (1998) Proposition~5.3 and exact $2dR$ quadratic-rank regularization; (3)~the sharp all-$k$ zero-wrap embedding threshold $P \ge 2N-1$, two-sided Bourgain regular Bohr shells, and the exact integer-scaled Step-3 Baker--Campbell--Hausdorff identity in $UT_4(\Z)$; (4)~Lovett's (2019) order-3 rank inequality $\mathrm{arank} \le \mathrm{prank}$ and an infinite family proving strict separation $\mathrm{arank} < 2 = \mathrm{prank}$ for every $p \ge 2$; (5)~pure-kernel Tier-7 Rankin constants across all 64 lengths $k = 65\dots 128$, universal all-$p \ge 2$ separable convex curvature locking, and exact rational Abel convergence versus harmonic divergence; (6)~pure-kernel exact $c_2(\Z/7\Z) = 22$ via a proved-sound 321-node domain-propagation certifier, 3D corners, all-dimension $\square^d$ box norms, and the 4-player NOF communication bridge; and (7)~zero-logarithm Shannon mutual information, strong subadditivity, GGMT sumset-entropy fibring, Peluse's (2019) quantitative PET $U^3$-control over every prime $p \ge 5$, and all-order Gowers duality.
+Erd\H{o}s Problem~\#142 (\$10{,}000), Rankin's asymptotic exponent $1/\lceil \log_2 k\rceil$, non-Ackermann 3D corner upper bounds, torsion-free $\Z$-PFR, quasipolynomial $r_4(\F_5^n)$ and $r_5(\F_7^n)$, and polynomial $U^{s+1}(\Z/N\Z)$ inverse theorems remain open worldwide.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Honest Scope}
+
+Erd\H{o}s Problem~\#142 asks for an asymptotic formula for $r_k(N)$, the maximum cardinality of a subset of $\{1, \dots, N\}$ containing no nontrivial $k$-term arithmetic progression ($k$-AP), and connects directly to Erd\H{o}s Problem~\#3 on whether $\sum_{a \in A} 1/a = \infty$ implies arbitrarily long progressions.
+Despite landmark breakthroughs by Gowers~\cite{Gowers1998,Gowers2001}, Green--Tao~\cite{GreenTao2017}, Peluse~\cite{Peluse2019,Peluse2020}, Kelley--Meka~\cite{KelleyMeka2023}, Bloom--Sisask~\cite{BloomSisask2023}, Leng--Sah--Sawhney~\cite{LengSahSawhney2024}, and Gowers--Green--Manners--Tao~\cite{GGMT2025}, the core asymptotic questions remain open.
+
+In this monograph and its companion zero-Mathlib Lean~4.36.0 repository (\code{erdos-142-ops10-\allowbreak to-21-campaign-v67}), we formalize a cohesive algebraic, combinatorial, and exact-arithmetic infrastructure across thirteen open/work-in-progress battle operations (\code{OP-10} through \code{OP-21}).
+Three methodological principles govern the entire development:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Zero-Mathlib, Zero-Float Trust Base:} Every theorem is proved directly on Lean~4.36.0's core library with \code{autoImplicit = false} and \code{warningAsError = true}, avoiding floating-point approximations, external numerical oracles, \code{native\_decide}, and custom axioms.
+\item \textbf{Algebraic Exactness over Real/Complex Approximations:} Rather than approximating roots of unity or logarithms in $\R$, we construct exact ordered number rings ($\Z[\tau]$ for $\F_5^n$ Fourier analysis), exact exponentiated natural-number Shannon inequalities via weighted AM--GM, exact integer-cleared BCH identities in $\mathfrak{ut}_4(\Z)$, and pure-kernel rational \code{atanh} Taylor envelopes.
+\item \textbf{Strict Epistemic Hygiene:} Every result is classified as either an unconditional kernel-checked theorem (explicitly crediting prior literature where formalized), a finite extremal certificate, or an explicitly tagged conditional bridge (\code{REDUCTION\_ONLY}) accompanied by non-vacuity witnesses and adversarial sharpness controls.
+\end{enumerate}
+
+Our machine-checked contributions are organized into seven pillars (summarized in Table~\ref{tab:overview}):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{All-Slope All-Order Generalized von Neumann (\code{OP-10}, \code{OP-11}):} Exact integer $m$-th order GvN over $\Z/N\Z$ for arbitrary coprime slope tuples, yielding Gowers's $U^3$ 4-AP bound, all-$k$ $U^{k-1}$ bound, and unconditional control of 4-AP deviations by $U^3$.
+\item \textbf{Pure-$\Z[\tau]$ Golden-Ratio Fourier Engine over $\F_5^n$ (\code{OP-10}, \code{OP-12}, \code{OP-13}):} Exact $\Z[\zeta_5] \to \Z[\tau]$ ($\tau = (1+\sqrt{5})/2$) proving Parseval's identity, fourth-moment $= U^2$, Gowers's (1998) Proposition~5.3 $U^3$-energy inequality, odd-prime quadratic integration, exact $2dR$ quadratic-rank regularization, and a non-vacuous \code{M03} conditional bridge (\code{REDUCTION\_ONLY}).
+\item \textbf{Sharp All-$k$ Zero-Wrap Embedding, Two-Sided Bohr Shells, and Step-3 $UT_4(\Z)$ BCH (\code{OP-12}, \code{OP-15}, \code{OP-15B}):} Necessity and sufficiency of $P \ge 2N-1$ for all $k \ge 3$ (sharp counterexample at $P=2N-2$), two-sided regular Bohr shells, 3-step nilpotency of $UT_4(\Z)$, the exact integer-scaled Step-3 BCH identity, and exact Leibman fourth-derivative vanishing.
+\item \textbf{Lovett's Order-3 Rank Inequality and Infinite Strict Separation (\code{OP-14}, \code{OP-14B}):} Zero-Mathlib proof of $p^{2n} \le Z(T)\cdot p^{r_1+r_2+r_3}$ over every $(\Z/p\Z)^n$, explicit infinite family proving strict $\mathrm{arank} < 2 = \mathrm{prank}$ for every $p \ge 2$, symmetric cubic polarization $\Delta^3 P = 6T$, and single-atom conditioned cubic rank avoiding the exponential $d_3$ cascade.
+\item \textbf{Tier-7 Rankin Constants ($k=65\dots 128$), Curvature Lock, and Sharp Reciprocal-Sum Threshold (\code{OP-16}):} Pure-kernel rational \code{atanh} certification across all 64 lengths $k = 65\dots 128$ ($C_k < 29.602331$, $-47.14\%$ vs.\ Rankin~$56$; $C_{128} < 26.811531$, $-52.12\%$ vs.\ Rankin and $-47.14\%$ vs.\ O'Bryant~$50.720525$), all-$p \ge 2$ separable convex $dM^2$ curvature lock, and rational dyadic Abel convergence $\sum_{j=1}^K j^{-2} \le 2 - K^{-1}$ versus harmonic divergence $H(2^m) \ge 1 + m/2$.
+\item \textbf{Pure-Kernel Exact $c_2(\Z/7\Z)=22$, 3D Corners, All-Dimension Box Norms, and 4-Player NOF Bridge (\code{OP-17}):} First pure-kernel Lean~4 proof of $c_2(\Z/7\Z)=22$ (22-point witness + proved-sound 321-node incremental domain-propagation B\&B over all three $\mathrm{Aff}(\F_7)$ orbits), $c_3(\Z/4\Z)\ge 41$, exact $c_3(\Z/2\Z)=6$, all-dimension $\square^d$ box-norm Cauchy--Schwarz, Ajtai--Szemer\'edi $d$-corner projection, and 4-player NOF bound $N^3 \le 2^c M$.
+\item \textbf{Pure-Integer Shannon/GGMT Entropy, Peluse's Quantitative PET $U^3$-Control over $\F_p$, and All-Order Gowers Duality (\code{OP-18}, \code{OP-19}, \code{OP-21}):} Zero-logarithm Shannon mutual information $I(X;Y)\ge 0$, strong subadditivity $I(X;Y|Z)\ge 0$, GGMT sumset-entropy fibring, $\Z$-Freiman doubling chain $|A+A|\ge 2|A|-1$, Peluse's (2019) quantitative PET $U^3$-control for $(x, x+y, x+y^2)$ over every prime $p\ge 5$, all-order Gowers self-dual pairing, $\pm 1$ phase gauge invariance, and the $\mathfrak{ut}_4(\Z)$ Jacobi identity.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Overview of the seven formalization pillars and audit layer in Campaign~v67 (15 Lean files, 8{,}838 lines, 326 theorems/lemmas, 65 audited crown declarations).}
+\label{tab:overview}
+\footnotesize
+\renewcommand{\code}[1]{\texttt{\scriptsize #1}}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}ll>{\raggedright\arraybackslash}p{4.35cm}>{\raggedright\arraybackslash}Xr@{}}
+\toprule
+Pillar & Ops & Lean Module(s) & Headline Crown Theorem(s) & Lines \\
+\midrule
+Base & Core & \code{RatLog}, \code{FinSumCore} & \code{geom\_tail\_nat\_bound}, \code{nat\_weighted\_am\_gm} & 1{,}018 \\
+1 & OP-10, 11 & \code{GowersAllKAndGvN} & \code{gvn\_general\_slopes\_all\_m}, \code{ap4\_deviation\_controlled\_by\_u3} & 926 \\
+2 & OP-10, 12, 13 & \code{F5GoldenFourierAndM03} & \code{gowers\_1998\_prop53\_u3\_energy\_f5}, \code{quadratic\_rank\_regularization\_2dR\_codim} & 2{,}218 \\
+3 & OP-12, 15, 15B & \code{NilBohrAndUT4KillerABC} & \code{exact\_all\_k\_zero\_wrap\_equivalence}, \code{step3\_bch\_exact\_integer\_identity} & 597 \\
+4 & OP-14, 14B & \code{TensorRankAndCubicM04} & \code{lovett\_2019\_arank\_le\_prank\_order3}, \code{infinite\_strict\_arank\_lt\_prank\_separation} & 638 \\
+5 & OP-16 & \code{Tier7RankinAnd\allowbreak Erdos142Crown} & \code{tier7\_all\_64\_lengths\_k65\_to\_128\_certified}, \code{dyadic\_abel\_inv\_sq\_converges} & 551 \\
+6 & OP-17 & \code{CornersZ7AndNOFBoxD} & \code{corners\_z7\_exact\_22}, \code{all\_dim\_box\_norm\_ineq}, \code{cfl\_4player\_nof\_communication\_bridge} & 1{,}236 \\
+7 & OP-18, 19, 21 & \code{IntegerEntropyPFR\allowbreak AndPeluseDuality} & \code{peluse\_2019\_annals\_pet\_u3\_control\_fp}, \code{shannon\_submodularity\_conditional\_mi\_nonneg} & 1{,}070 \\
+Audit & Palomar & \code{NonVacuity}, \code{AdversarialTests}, \code{Challenge}, \code{Solution}, \code{VerifyAxioms} & \code{Solution.solve\_all\_13\_ops} (65 crown axioms audited) & 584 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\FloatBarrier
+
+\section{Base Arithmetic, Weighted AM--GM, and All-Slope Generalized von Neumann (Pillar~1)}
+
+\subsection{Zero-Mathlib Inequality Core}
+Module \code{CampaignV66/\allowbreak FinSumCore.lean} establishes finite sums \code{sumFin} over $\Z$, \code{sumNat} and \code{prodNat} over $\N$, bijection reindexing, extended Euclidean B\'ezout inverses (\code{exists\_mod\_inv\_of\_gcd\_eq\_one}), Cauchy--Schwarz via Lagrange's identity (\code{sumFin\_cauchy\_schwarz}), power-$2^r$ and power-$8$ Jensen inequalities, integer Bernoulli's inequality, and the exact natural-number weighted AM--GM inequality (\code{nat\_weighted\_am\_gm}):
+for any list of non-negative weight-value pairs $\{(w_i, v_i)\}$ with $W = \sum_i w_i$,
+\begin{equation}\label{eq:wamgm}
+  W^W \prod_i v_i^{w_i} \;\le\; \Bigl(\sum_i w_i v_i\Bigr)^W.
+\end{equation}
+Inequality~\eqref{eq:wamgm} powers Pillar~7's zero-logarithm proofs of Shannon mutual information and strong subadditivity without ever invoking real analysis.
+
+\subsection{Master All-Slope All-Order Generalized von Neumann (OP-10, OP-11)}
+For $N > 0$, $f_0,\dots,f_m : \Z/N\Z \to \Z$, and slopes $a_0,\dots,a_m \in \N$, define the multilinear progression sum
+\[
+  \Lambda(N, m, f, a) \;=\; \sum_{x < N} \sum_{d < N} \prod_{j=0}^{m} f_j\bigl((x + a_j d) \bmod N\bigr),
+\]
+and the unnormalized $s$-th Gowers uniformity sum $U^s_{\mathrm{sum}}(N, f)$ recursively by $U^0_{\mathrm{sum}}(N, f) = \sum_{x<N} f(x)$ and $U^{s+1}_{\mathrm{sum}}(N, f) = \sum_{h<N} U^s_{\mathrm{sum}}(N, \Delta_h f)$ where $(\Delta_h f)(x) = f(x) f((x+h)\bmod N)$.
+
+\begin{theorem}[Master All-Slope Generalized von Neumann; \code{gvn\_general\_slopes\_all\_m}]\label{thm:gvn}
+Let $N > 0$, $m \ge 1$, $M \ge 0$, and suppose $|f_j(x)| \le M$ for all $j < m$ and $x < N$.
+If every pairwise modular slope difference $(a_j - a_i) \bmod N$ ($0 \le i < j \le m$) is invertible modulo~$N$, then
+\[
+  \Lambda(N, m, f, a)^{2^m} \;\le\; N^{2^{m+1} - m - 1} \, M^{m \cdot 2^m} \, U^m_{\mathrm{sum}}(N, f_m).
+\]
+\end{theorem}
+
+\begin{proof}[Proof architecture]
+We induct on $m \ge 1$. For $m = 1$, a single shift $x \mapsto (y - a_0 d)\bmod N$ isolates $f_0(y)$; Cauchy--Schwarz over $y < N$ followed by the substitution $d' = (d+h)\bmod N$ and multiplication by the unit $(a_1 - a_0)\bmod N$ yields $\Lambda^2 \le N^2 M^2 U^1_{\mathrm{sum}}(N, f_1)$.
+For $m \to m+1$, one Cauchy--Schwarz step eliminates $f_0$ while shifting every remaining slope to $b_j = (a_{j+1} - a_0)\bmod N$ and replacing $f_{j+1}$ by $\Delta_{b_j h} f_{j+1}$ (bounded by $M^2$). Applying Jensen's inequality of order $2^m$ over $h < N$, invoking the induction hypothesis on each slice $h$, and reindexing $b_m h \bmod N$ (a bijection since $b_m$ is a unit) produces the exact exponent $2^{m+2} - (m+1) - 1$.
+\end{proof}
+
+Specializing Theorem~\ref{thm:gvn} to standard arithmetic progressions $a_j = j$ recovers Gowers's 1998 4-AP $U^3$-control theorem (\code{gowers\_1998\_u3\_gvn\_4ap\_zmod}, $\forall N \ge 4$ with $\gcd(N,6)=1$, \cite{Gowers1998}) and Gowers's 2001 all-$k$ $U^{k-1}$-control theorem (\code{gowers\_2001\_all\_k\_gvn\_zmod}, \cite{Gowers2001}).
+Combining this with a 4-term balanced-function telescoping identity (\code{ap4\_telescoping\_identity}) yields unconditional $U^3$ control of 4-AP deviations (\code{ap4\_deviation\_controlled\_by\_u3}): for every $N \ge 4$ with $\gcd(N,6)=1$ and every $A \subseteq \Z/N\Z$,
+\[
+  \bigl(N^4 \cdot \#\text{4-AP}(A) - |A|^4 N^2\bigr)^8 \;\le\; 256 \, N^{36} \, U^3_{\mathrm{sum}}(N, g_A),
+\]
+where $g_A(x) = N\cdot \mathbf{1}_A(x) - |A|$. Crucially, Theorem~\ref{thm:gvn}'s arbitrary-slope generality also serves directly as the core engine of Pillar~7's Peluse PET proof (Theorem~\ref{thm:peluse}).
+
+\section{Golden-Ratio \texorpdfstring{$\Z[\tau]$}{Z[tau]} Fourier Engine over \texorpdfstring{$\F_5^n$}{F5\textasciicircum n} (Pillar~2)}
+
+To formalize Gowers's (1998) Proposition~5.3 over $\F_5^n$ without complex floating-point numbers or Mathlib, we exploit the exact algebraic structure of the fifth cyclotomic ring $\Z[\zeta_5]$ whose maximal real subring is $\Z[\tau]$, where $\tau = \frac{1+\sqrt{5}}{2}$ satisfies $\tau^2 = \tau + 1$.
+
+\subsection{Exact Ordered Ring \texorpdfstring{$\Z[\tau]$}{Z[tau]}}
+Elements of $\Z[\tau]$ in module \code{CampaignV66/\allowbreak F5Golden\allowbreak Fourier\allowbreak AndM03.lean} are represented as integer pairs $(a, b) \mapsto a + b\tau = \frac{u + v\sqrt{5}}{2}$ with $u = 2a + b$ and $v = b$.
+Non-negativity \code{nonneg(a, b)} is defined by the exact, decidable pure-integer predicate:
+\[
+  (u \ge 0 \wedge v \ge 0) \;\lor\; (u \ge 0 \wedge v < 0 \wedge 5v^2 \le u^2) \;\lor\; (u < 0 \wedge v > 0 \wedge u^2 \le 5v^2).
+\]
+We prove closure under addition, multiplication, and squaring, transitivity of $\le_\tau$, and the exact Lagrange-identity Cauchy--Schwarz inequality in $\Z[\tau]$ (\code{ZTau.sumZTau\_cauchy\_schwarz}).
+For $z = \sum_{j=0}^4 c_j \zeta_5^j \in \Z[\zeta_5]$, its exact squared modulus is $\code{normSq}(z) = (d_0 - d_1) + (d_1 - d_2)\tau \in \Z[\tau]$, where $d_r = \sum_{j \bmod 5} c_j c_{j+r}$.
+Non-negativity of $\code{normSq}(z)$ is proved algebraically (\code{Cyc5.normSq\_nonneg}) via the 4-variable real/imaginary Galois decomposition $A = 4c_0 - c_1 - c_2 - c_3 - c_4$, $B = (c_1+c_4) - (c_2+c_3)$, $C = c_1 - c_4$, $D = c_2 - c_3$, establishing
+\[
+  8u = (A^2 + 5B^2) + 10(C^2+D^2), \qquad
+  8v = 2AB + (2C^2 - 2D^2 + 8CD),
+\]
+together with the exact polynomial sum-of-squares identities $(A^2+5B^2)^2 - 5(2AB)^2 = (A^2-5B^2)^2 \ge 0$ and $(10(C^2+D^2))^2 - 5(2C^2-2D^2+8CD)^2 = 80(C^2-CD-D^2)^2 \ge 0$.
+
+\subsection{Gowers (1998) Proposition~5.3 and Exact \texorpdfstring{$2dR$}{2dR} Rank Regularization (OP-10, OP-13)}
+Encoding $\F_5^n$ as $\{0, \dots, 5^n - 1\}$ in base~5, we prove character orthogonality in $\Z[\tau]$ (\code{sumZTau\_twoRe\_charF5}), exact Parseval's identity (\code{parseval\_f5\_ztau}), and exact fourth-moment equivalence $\sum_r |\widehat{f}(r)|^4 = 5^n U^2_{\mathrm{sum}}(\F_5^n, f)$ (\code{fourth\_moment\_eq\_u2\_f5}).
+
+\begin{theorem}[{Pure-$\Z[\tau]$ Gowers (1998) Prop.~5.3 over $\F_5^n$; \code{gowers\_1998\_prop53\_u3\_energy\_f5}}]\label{thm:prop53}
+For every $n \in \N$, every $f : \F_5^n \to \Z$, and every frequency map $\phi : \F_5^n \to \F_5^n$, letting $L_2 = \sum_{x \in \F_5^n} f(x)^2$, $E = \sum_{h \in \F_5^n} |\widehat{\Delta_h f}(\phi(h))|^2 \in \Z[\tau]$, and $E_{\mathrm{add}}(\Gamma_\phi) = \#\{(a,b,c,d) : a+b=c+d,\; \phi(a)+\phi(b)=\phi(c)+\phi(d)\}$, we have
+\[
+  E^4 \;\le_{\tau}\; L_2^4 \cdot E_{\mathrm{add}}(\Gamma_\phi) \cdot 5^n \cdot U^3_{\mathrm{sum}}(\F_5^n, f).
+\]
+\end{theorem}
+
+We further prove odd-prime quadratic integration (\code{odd\_prime\_quadratic\_integration}), a general finite-group homomorphism kernel lower bound (\code{group\_hom\_kernel\_card\_lower\_bound}), the exact $2dR$ linear-codimension bound for regularizing $d$ quadratic forms of rank $\le R$ (\code{quadratic\_rank\_regularization\_2dR\_codim}), and a non-vacuous conditional density-increment bridge \code{m03\_quasipoly\_r4\_f5\_reduction} (explicitly tagged \code{REDUCTION\_ONLY}; quasipolynomial $r_4(\F_5^n)$ remains open worldwide).
+
+\section{Zero-Wrap Embeddings, Two-Sided Bohr Shells, and Step-3 \texorpdfstring{$UT_4(\Z)$}{UT4(Z)} BCH (Pillar~3)}
+
+Module \code{CampaignV66/NilBohrAndUT4KillerABC.lean} resolves the core algebraic and discrete-analytic primitives for \code{OP-12}, \code{OP-15}, and \code{OP-15B}:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Exact Sharp All-$k$ Zero-Wrap Threshold (\code{exact\_all\_k\_zero\_wrap\_equivalence}):} For every $k \ge 3$, $N \ge 1$, and $P \ge 2N-1$, every modular $k$-AP $(x_0,\dots,x_{k-1}) \in [0, N)^k$ in $\Z/P\Z$ with arbitrary step $d < P$ is either a non-decreasing or strictly decreasing genuine integer $k$-AP with zero wrap-around. Conversely, \code{zero\_wrap\_sharp\_counterexample} proves that at $P = 2N-2$ ($N \ge 2$) the sequence $(0, N-1, 0, \dots)$ wraps around nontrivially.
+\item \textbf{Carry Cocycle \& Two-Sided Bourgain Bohr Regularity:} We prove the exact carry-cocycle identity, vanishing of the third discrete derivative of bracket quadratics, $k$-fold Bohr interior containment, and unconditional existence of both one-sided (\code{bourgain\_regular\_bohr\_existence}, \cite{Bourgain1999}) and two-sided (\code{bourgain\_two\_sided\_regular\_bohr\_shell}) regular Bohr shells.
+\item \textbf{Step-3 Nilpotent $UT_4(\Z)$, Exact Integer BCH, and Leibman Vanishing:} Modeling $4 \times 4$ strictly upper-triangular unitriangular matrices $UT_4(\Z)$ and their Lie algebra $\mathfrak{ut}_4(\Z)$ in 6 integer coordinates, we prove full group laws, exact 3-step nilpotency $[[[X,Y],Z],W] = I$ (\code{step3\_nilpotent\_g4\_trivial}), exact fourth-derivative vanishing for degree-1 polynomial orbits (\code{ut4\_degree1\_leibman\_vanishing}, \cite{Leibman2005}), and the exact denominator-cleared Step-3 Baker--Campbell--Hausdorff identity (\code{step3\_bch\_exact\_integer\_identity}):
+\begin{equation}\label{eq:bch}
+  12\cdot 36^3 \log\bigl(e^X e^Y\bigr) \;=\; 46656\Bigl(12X + 12Y + 6[X,Y] + [X,[X,Y]] - [Y,[X,Y]]\Bigr),
+\end{equation}
+verified across all six coordinates for arbitrary $X, Y \in \mathfrak{ut}_4(\Z)$ (with adversarial proof in \code{AdversarialTests.lean} that $[[X,Y],Z] \ne I$, confirming genuine step-3 non-degeneracy).
+\item \textbf{Killer-A vs.\ Killer-B Separation (\code{killer\_ab\_multiplicative\_vs\_additive\_separation}):} Unconditional exponential ($2^t$) versus linear ($r_0 + tB$) rank-growth separation.
+\end{itemize}
+
+\section{Lovett's Order-3 Rank Inequality and Strict Separation (Pillar~4)}
+
+For an order-3 tensor $T : (\Z/p\Z)^n \times (\Z/p\Z)^n \times (\Z/p\Z)^n \to \Z/p\Z$ ($p \ge 2$), let $Z(T) = \#\{(x, y) \in ((\Z/p\Z)^n)^2 : \forall z,\; T(x, y, z) \equiv 0 \pmod p\}$ be its zero-slice count, so the analytic rank is $\mathrm{arank}(T) = \log_p(p^{2n} / Z(T))$.
+
+\begin{theorem}[{Lovett (2019) Order-3 $\mathrm{arank} \le \mathrm{prank}$~\cite{Lovett2019}; \code{lovett\_2019\_arank\_le\_prank\_order3}}]\label{thm:lovett}
+Let $p \ge 2$ and $n, r_1, r_2, r_3 \in \N$. If $T(x, y, z) \equiv \sum_{i<r_1} a_i(x)B_i(y,z) + \sum_{j<r_2} b_j(y)C_j(x,z) + \sum_{k<r_3} c_k(z)D_k(x,y) \pmod p$ where each $a_i$, $b_j$, and fixed-$x$ slice $y \mapsto D_k(x, y)$ is linear mod~$p$, then
+\[
+  p^{2n} \;\le\; Z(T) \cdot p^{r_1 + r_2 + r_3}.
+\]
+\end{theorem}
+
+\begin{theorem}[{Infinite Strict Separation $\mathrm{arank} < 2 = \mathrm{prank}$; \code{infinite\_strict\_arank\_lt\_prank\_separation}}]\label{thm:sep}
+For every integer $p \ge 2$, the explicit order-3 tensor $T_p((x_0,x_1),(y_0,y_1),(z_0,z_1)) = (x_0 y_1 z_0 + x_1 y_0 z_1) \bmod p$ on $(\Z/p\Z)^2$ cannot be expressed as a single rank-1 slice of any of the three partition types $a(x)B(y,z)$, $b(y)C(x,z)$, or $c(z)D(x,y)$ (hence $\mathrm{prank}(T_p) = 2$), yet satisfies $Z(T_p) > p^2$ (in fact $Z(T_p) = (2p-1)^2$), proving strict $\mathrm{arank}(T_p) < 2 = \mathrm{prank}(T_p)$ for every $p \ge 2$.
+\end{theorem}
+
+Pillar~4 also formalizes exact symmetric cubic polarization $\Delta_{h_1}\Delta_{h_2}\Delta_{h_3}P(x) = 6T(h_1,h_2,h_3)$ (\code{cubic\_polarization\_exact}), the single-atom conditioned cubic rank lower bound $|{\ker}| \cdot p^{d_2} \ge p^n$ avoiding the exponential $(C+1)^{d_3}$ full-factor cascade (\code{single\_atom\_conditioned\_cubic\_rank\_no\_cascade}), and the non-vacuous conditional \code{M04} bridge \code{m04\_r5\_f7\_reduction} (\code{REDUCTION\_ONLY}).
+
+\section{Tier-7 Rankin Constants (\texorpdfstring{$k=65\dots 128$}{k=65..128}), Curvature Lock, and Sharp Reciprocal-Sum Threshold (Pillar~5)}
+
+\subsection{Pure-Kernel Tier-7 Rankin Constants (OP-16)}
+Using unconditional monotonicity (\code{apFree\_mono}: every $m$-AP-free set is $k$-AP-free for $k \ge m$), the certified Campaign~v65 $k = 62$ stage densities $\rho_1 = \frac{10}{11}$, $\rho_2 = \frac{26719}{45000}$, $\rho_4 = \frac{1}{4}$, $\rho_8 = \frac{1}{25}$, $\rho_{16} = \frac{163}{820125}$ compose with classical Stage~6 ($\rho_{32} = 2^{-32}$) inside the Rankin~\cite{Rankin1961} / O'Bryant~\cite{OBryant2011} multi-stage digit-lift framework at Tier~7 ($n = 7$, $7^7 \cdot 2^6 = 52{,}706{,}752$).
+Using unreduced exact rational \code{atanh} envelopes (\code{log2HiRaw 5}, error $< 10^{-9}$, avoiding kernel \code{Nat.gcd} recursion depth), Lean's pure kernel certifies (\code{tier7\_stage\_logs\_certified}, \code{tier7\_all\_64\_lengths\_k65\_to\_128\_certified}):
+\begin{align*}
+  C_k \;<\; 29.602331 \;&<\; 56.0 \quad (\forall\, k \in \{65,\dots,127\},\; -47.14\% \text{ vs.\ Rankin}),\\
+  C_{128} \;<\; 26.811531 \;&<\; 50.720525 < 56.0 \quad (-52.12\% \text{ vs.\ Rankin},\; -47.14\% \text{ vs.\ O'Bryant}).
+\end{align*}
+Together with Campaign~v65's 62 certified lengths ($k = 3\dots 64$), this extends our formally verified Rankin table across 126 consecutive lengths $k = 3\dots 128$ (Tiers~2--7). As noted in Section~1, Rankin's asymptotic exponent $1/\lceil \log_2 k\rceil$ remains open worldwide.
+
+\subsection{All-\texorpdfstring{$p$}{p} Curvature Lock and Sharp Erd\H{o}s \#3/\#142 Reciprocal-Sum Boundary}
+Module \code{CampaignV66/Tier7RankinAndErdos142Crown.lean} further proves:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Universal All-$p \ge 2$ Separable Convex $dM^2$ Curvature Lock (\code{all\_p\_separable\_convex\_curvature\_lock}):} For every $p \ge 2$ and integers $x \ge h \ge 0$, $(x+h)^p + (x-h)^p - 2x^p \ge p(p-1)x^{p-2}h^2$, while $dM^p = (dM^2)M^{p-2}$, locking every separable $\ell_p$ Behrend~\cite{Behrend1946} shell geometry to the exact $dM^2$ ratio.
+\item \textbf{Exact Sharp Dyadic Abel vs.\ Harmonic Reciprocal-Sum Threshold:} In exact rational arithmetic \code{QRat}, we prove both sides of the Erd\H{o}s \#3/\#142 logarithmic threshold:
+\[
+  \forall K \ge 1,\quad \sum_{j=1}^{K} \frac{1}{j^2} \;\le\; 2 - \frac{1}{K} \quad (\code{dyadic\_abel\_inv\_sq\_converges}),
+\]
+\[
+  \forall m \ge 0,\quad 1 + \frac{m}{2} \;\le\; H(2^m) = \sum_{j=1}^{2^m} \frac{1}{j} \quad (\code{harmonic\_dyadic\_diverges}),
+\]
+and the Kelley--Meka~\cite{KelleyMeka2023} / Bloom--Sisask~\cite{BloomSisask2023} sifting-exponent collapse monotonicity $\theta_3(a,b) = (a+b+1)^{-1}$ (\code{kelley\_meka\_theta3\_collapse}).
+\end{enumerate}
+
+\section{Pure-Kernel Exact \texorpdfstring{$c_2(\Z/7\Z)=22$}{c2(Z/7Z)=22}, 3D Corners, Box Norms, and 4-Player NOF (Pillar~6)}
+
+A 2D corner in $(\Z/N\Z)^2$ is a triple $\{(x,y), (x+d,y), (x,y+d)\}$ with $1 \le d < N$. Determining exact extremal sizes $c_2(\Z/N\Z)$ exhaustively over $2^{N^2}$ subsets inside a proof assistant's pure kernel (without \code{native\_decide} or external SAT solvers) faces an exponential state space ($2^{49} \approx 5.6 \times 10^{14}$ at $N = 7$).
+
+\begin{theorem}[{Pure-Kernel Exact $c_2(\Z/7\Z) = 22$; \code{corners\_z7\_exact\_22}}]\label{thm:c2z7}
+The maximum cardinality of a corner-free subset of $(\Z/7\Z)^2$ is exactly $22$:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item The explicit 7-row bitmask witness $[23, 84, 50, 97, 14, 73, 41]$ has cardinality $22$ and contains no corner (\code{corners\_z7\_lower\_bound\_22}).
+\item Every corner-free subset $S \subseteq (\Z/7\Z)^2$ satisfies $|S| \le 22$ (\code{corners\_z7\_upper\_bound\_22}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof architecture]
+Let $r_{\max}$ maximize the row popcount $k_0 = |S_{r_{\max}}| \le 7$.
+If $k_0 \le 3$, then $|S| \le 7 \cdot 3 = 21 < 22$.
+If $k_0 = 7$, every point in any other row completes a corner with row $r_{\max}$, forcing $|S| = 7 \le 22$.
+If $k_0 = 6$ (missing column $y_0$), every other row $r \ne r_{\max}$ can contain at most the two columns $\{y_0, (y_0 - d)\bmod 7\}$, forcing $|S| \le 6 + 6 \cdot 2 = 18 \le 22$.
+For the remaining cases $k_0 \in \{4, 5\}$, we prove that the affine action $\mathrm{Aff}(\F_7)$ given by $(x,y) \mapsto (ax+b, ay+c)\bmod 7$ ($1 \le a < 7$) preserves corner-freeness and cardinality (\code{affTransform\_preserves\_cornerFree}, \code{affTransform\_preserves\_card}), and collapses all $\binom{7}{4}+\binom{7}{5} = 56$ masks into just three canonical orbit representatives at row~$0$: mask~$15$ ($\{0,1,2,3\}$) and mask~$23$ ($\{0,1,2,4\}$) for $k_0 = 4$, and mask~$31$ ($\{0,1,2,3,4\}$) for $k_0 = 5$ (\code{orbit\_rep\_4\_or\_5}).
+Finally, we define an incremental domain-propagation MRV branch-and-bound certifier \code{bnbProp}, prove its unconditional soundness by induction on fuel (\code{bnbProp\_sound}), and verify all three orbits strictly inside Lean's pure kernel via \code{decide} in 321 total search nodes ($\approx 12$s, zero \code{native\_decide}).
+\end{proof}
+
+Module \code{CampaignV66/CornersZ7AndNOFBoxD.lean} additionally proves:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{3D Corners:} Pure-kernel certified 41-point 3D-corner-free witness in $(\Z/4\Z)^3$ (\code{corners3\_z4\_lower\_41}, density $41/64 = 64.0625\%$) and exact $c_3(\Z/2\Z) = 6$ via disjoint 4-point corner partitioning (\code{corners3\_z2\_lower\_6}, \code{corners3\_z2\_upper\_6}).
+\item \textbf{All-Dimension Box-Norm $\square^d$ Inequality (\code{all\_dim\_box\_norm\_ineq}):} For every dimension $d \ge 1$, every $N \in \N$, and every $f : [0, N)^d \to \Z$, $(\sum_{v} f(v))^{2^d} \le N^{E(d)} \square^d_{\mathrm{sum}}(N, f)$ where $E(1) = 0$ and $E(d+1) = d \cdot 2^d + 2^{d+1} - 2 + E(d)$.
+\item \textbf{Ajtai--Szemer\'edi Projection (\cite{AjtaiSzemeredi1974}; \code{ajtai\_szemeredi\_d\_corner\_projection}):} Pulling back any $(d+1)$-AP-free $A \subseteq \Z/N\Z$ via $v \mapsto \sum_{j=0}^{d-1} (j+1) v_j \bmod N$ yields a $d$-corner-free set in $(\Z/N\Z)^d$.
+\item \textbf{Chandra--Furst--Lipton 4-Player NOF Bridge (\cite{ChandraFurstLipton1983}; \code{cfl\_4player\_nof\_communication\_bridge}):} Any $c$-bit protocol on $(\Z/N\Z)^3$ whose monochromatic fibers are 3D-corner-free satisfies $N^3 \le 2^c M$ for every 3D-corner upper bound $M$.
+\end{itemize}
+
+\section{Pure-Integer Shannon/GGMT Entropy, Peluse PET \texorpdfstring{$U^3$}{U3}-Control, and Gowers Duality (Pillar~7)}
+
+\subsection{Zero-Logarithm Shannon Mutual Information, Submodularity, and GGMT Fibring (OP-18)}
+For any joint frequency table $c : [0,m) \times [0,n) \to \N$ with marginals $c_X(x) = \sum_y c(x,y)$, $c_Y(y) = \sum_x c(x,y)$, and total mass $M = \sum_{x,y} c(x,y)$, applying weighted AM--GM~\eqref{eq:wamgm} with $v(x,y) = c_X(x) c_Y(y) (P / \mathrm{nz}(c(x,y)))$ (where $P = \prod_{x,y} \mathrm{nz}(c(x,y))$) yields the exact exponentiated Shannon mutual information inequality $I(X;Y) \ge 0$ purely in $\N$ (\code{shannon\_mutual\_information\_nonneg}):
+\[
+  \Bigl(\prod_{x<m} c_X(x)^{c_X(x)}\Bigr)\Bigl(\prod_{y<n} c_Y(y)^{c_Y(y)}\Bigr) \;\le\; M^M \prod_{x<m}\prod_{y<n} c(x,y)^{c(x,y)}.
+\]
+Taking the product fiber-by-fiber over a third coordinate $z < r$ proves exact strong subadditivity $I(X;Y|Z) \ge 0$ (\code{shannon\_submodularity\_conditional\_mi\_nonneg}) and the GGMT~\cite{GGMT2025} sumset-entropy fibring inequality over arbitrary finite quotient maps (\code{ggmt\_sumset\_entropy\_fibring}).
+To contrast finite-field PFR against torsion-free $\Z$-PFR, \code{freiman\_z\_doubling\_chain} proves that every strictly increasing $n$-element integer set has a strictly increasing $(2n-1)$-element sumset chain, ruling out nontrivial zero-doubling finite subgroups in $\Z$.
+
+\subsection{Pure-Kernel Peluse (2019) Quantitative PET \texorpdfstring{$U^3$}{U3}-Control over Every Prime \texorpdfstring{$p \ge 5$}{p >= 5} (OP-19)}
+Define the polynomial Szemer\'edi trilinear form over $\F_p$:
+\[
+  \Lambda_{\mathrm{poly}}(p, f_0, f_1, f_2) \;=\; \sum_{x < p} \sum_{y < p} f_0(x)\, f_1\bigl((x+y)\bmod p\bigr)\, f_2\bigl((x+y^2)\bmod p\bigr).
+\]
+
+\begin{theorem}[{Peluse Quantitative PET $U^3$-Control over $\F_p$; \code{peluse\_2019\_annals\_pet\_u3\_control\_fp}}]\label{thm:peluse}
+For every prime $p \ge 5$ ($\forall a \in [1, p),\; \gcd(a, p) = 1$), every $M \ge 0$, and all integer functions $f_0, f_1, f_2 : \F_p \to \Z$ satisfying $|f_j(x)| \le M$,
+\[
+  \Lambda_{\mathrm{poly}}(p, f_0, f_1, f_2)^{32} \;\le\; 128\, p^{32}\, M^{64}\Bigl(\bigl(4 p^3 M^4\bigr)^8 + p^{28}\, M^{24}\, U^3_{\mathrm{sum}}(p, f_2)\Bigr).
+\]
+Dividing by $p^{64}$ and taking $32$-nd roots gives the quantitative power-saving PET control bound $|\E_{x,y} f_0(x)f_1(x+y)f_2(x+y^2)| \le 2^{7/32} M^{11/4} \|f_2\|_{U^3}^{1/4} + O(M^3 p^{-1/4})$~\cite{Peluse2019}.
+\end{theorem}
+
+\begin{proof}[Proof architecture]
+\emph{Step~1:} Cauchy--Schwarz over $x \in \F_p$ eliminates $f_0$, expanding the square in $(y, y+h_1)$ and shifting $x' = (x+y)\bmod p$ to isolate $\Delta_{h_1} f_1(x')$.
+\emph{Step~2:} Squaring, applying Jensen over $h_1$, and applying Cauchy--Schwarz over $x'$ eliminates $\Delta_{h_1} f_1$ (bounded by $M^2$), introducing a second shift $y_2 = (y+h_2)\bmod p$ and reindexing $z = (x' + y^2 - y)\bmod p$. The quadratic $y^2$ terms cancel identically in all four factors, yielding a sum over $(h_1, h_2) \in \F_p^2$ of exact 4-point \emph{linear} forms $\Lambda(p, 3, F_{h_1,h_2}, (0, 2h_1, 2h_2, 2(h_1+h_2)))$ where each $F_{h_1,h_2,j}$ is a modular translate of $f_2$.
+\emph{Step~3:} Split $(h_1, h_2)$ into degenerate pairs ($h_1=0$, $h_2=0$, $h_1=h_2$, or $h_1+h_2 \equiv 0 \pmod p$; at most $4p$ pairs contributing $\le 4p^3 M^4$) and non-degenerate pairs. Because $p \ge 5$ is an odd prime, all six pairwise slope differences of $(0, 2h_1, 2h_2, 2(h_1+h_2))$ are nonzero mod~$p$ and therefore invertible; Theorem~\ref{thm:gvn} ($m = 3$) plus shift invariance of $U^3_{\mathrm{sum}}$ bounds each good pair's eighth power by $p^{12} M^{24} U^3_{\mathrm{sum}}(p, f_2)$.
+\emph{Step~4:} Applying $8$-th power Jensen twice over $(h_1, h_2)$ and $(D+G)^8 \le 128(D^8 + G^8)$ closes the exact exponent balance $p^{64} M^{96}$.
+\end{proof}
+
+\subsection{All-Order Gowers Dual, Phase Gauge Invariance, and \texorpdfstring{$\mathfrak{ut}_4(\Z)$}{ut4(Z)} Jacobi (OP-21)}
+Define the recursive $s$-th Gowers dual function by $(\mathcal{D}_0 f)(x) = 1$ and
+\[
+  (\mathcal{D}_{s+1} f)(x) \;=\; \sum_{h<N} f\bigl((x+h)\bmod N\bigr)\, \bigl(\mathcal{D}_s(\Delta_h f)\bigr)(x).
+\]
+We prove exact all-order self-dual pairing $\sum_{x<N} f(x)(\mathcal{D}_s f)(x) = U^s_{\mathrm{sum}}(N, f)$ (\code{gowers\_self\_dual\_pairing}), all-order $\pm 1$ polynomial-phase gauge invariance (\code{uSum\_phase\_invariant\_all\_order}), and exact skew-symmetry plus the Jacobi identity in $\mathfrak{ut}_4(\Z)$ (\code{ut4Lie\_jacobi\_identity}).
+
+\section{Six-Layer Verification Architecture and Reproducibility}
+
+Every theorem in this paper is backed by six independent verification layers executed cleanly on Lean~4.36.0 (\code{autoImplicit = false}, \code{warningAsError = true}):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Zero-Mathlib Build:} \code{lake build} completes all 34 build jobs with zero errors and zero warnings across 15 Lean files (8{,}838 lines, 326 theorems/lemmas).
+\item \textbf{Complete Axiom Audit:} Auditing \code{VerifyAxioms.lean} under \code{-DwarningAsError=true} checks all 65 crown declarations; each depends strictly on a subset of \code{[propext, Classical.choice, Quot.sound]}, with zero \code{sorryAx}, zero \code{Lean.\allowbreak ofReduceBool}, zero \code{Lean.\allowbreak trustCompiler}, and zero custom axioms.
+\item \textbf{Independent Kernel Replay:} Both \code{lake env leanchecker --fresh CampaignV66} and \code{lake env leanchecker --fresh Solution} terminate with exit code~\code{0}.
+\item \textbf{Palomar Isolation Bundle:} Paired \code{Challenge.lean} and \code{Solution.lean} modules state and discharge all seven pillar targets via \code{Solution.\allowbreak solve\_all\_13\_ops}, with \code{comparator.json} and \code{formalization.yaml}.
+\item \textbf{Non-Vacuity and Adversarial Controls:} Both \code{NonVacuity.lean} (8~witnesses) and \code{Adversarial\allowbreak Tests.lean} (7~negative controls) rule out empty-hypothesis vacuity and verify sharpness of $P = 2N-2$, $c_2(\Z/7\Z) = 22$, $c_3(\Z/2\Z) = 6$, step-3 non-commutativity of $UT_4(\Z)$, and strict positivity of correlated mutual information.
+\item \textbf{Zero-Float Oracle and Tamper Rejection:} Running \code{scripts/\allowbreak verify\_campaign\_v67.py} with \code{--with-lean} passes all 9 checks: self-AST inspection confirming zero \code{float} literals, zero \code{math}, and zero \code{ast.Div}; independent exact cross-checks of all seven pillars; static hygiene scan of all 15 Lean files; and live rejection of an injected \code{sorry} proof by Lean~4.36.0.
+\end{enumerate}
+
+\FloatBarrier
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

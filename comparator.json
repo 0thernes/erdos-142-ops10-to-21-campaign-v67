@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Solution.solve_Pillar1_OP10_OP11",
+    "Solution.solve_Pillar2_OP10_OP12_OP13",
+    "Solution.solve_Pillar3_OP12_OP15_OP15B",
+    "Solution.solve_Pillar4_OP14_OP14B",
+    "Solution.solve_Pillar5_OP16",
+    "Solution.solve_Pillar6_OP17",
+    "Solution.solve_Pillar7_OP18_OP19_OP21",
+    "Solution.solve_all_13_ops"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "forbid_sorry": true,
+  "forbid_native_decide": true,
+  "forbid_unsafe": true
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Erdős #142 Campaign v67: Zero-Mathlib Lean 4.36.0 Frontier Formalization Across Battle Operations OP-10 through OP-21",
+  "upload_type": "software",
+  "description": "Zero-Mathlib, zero-float Lean 4.36.0 formalization suite and AMS-LaTeX monograph targeting all thirteen remaining open/WIP Battle Operations (OP-10 through OP-21) of Erdős Problem #142: pure-kernel Peluse (2019, Annals) quantitative PET U^3-control for (x, x+y, x+y^2) over every prime p >= 5; pure-kernel exact c_2(Z/7Z) = 22 via 321-node incremental domain-propagation B&B plus c_3(Z/4Z) >= 41, c_3(Z/2Z) = 6, all-dimension box-norm inequality, Ajtai-Szemerédi projection, and 4-player NOF bridge; pure-Z[tau] golden-ratio Fourier Gowers (1998) Prop. 5.3 U^3-energy theorem over F_5^n plus exact 2dR quadratic-rank regularization; all-slope all-order Generalized von Neumann; Lovett (2019) order-3 arank <= prank over all (Z/pZ)^n plus infinite strict separation arank < 2 = prank for every p >= 2 and single-atom conditioned cubic rank bound; exact sharp all-k zero-wrap P >= 2N-1 equivalence, two-sided Bourgain Bohr shells, step-3 UT_4(Z) integer-scaled BCH identity, and Leibman 4th-derivative vanishing; machine-checked Tier-7 (k=65..128) Rankin constants, all-p separable convex dM^2 Behrend curvature lock, and exact sharp dyadic Abel/harmonic reciprocal-sum threshold; and pure-integer exponentiated Shannon mutual information, strong subadditivity, GGMT fibring, Z-Freiman doubling chain, all-order Gowers dual pairing, and ut_4(Z) Jacobi identity. Not peer reviewed; Erdős Problem #142 remains OPEN worldwide.",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher, Spokane, WA, USA",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "keywords": [
+    "Erdős Problem 142",
+    "Gowers uniformity norms",
+    "Peluse PET induction",
+    "corners problem",
+    "partition rank",
+    "analytic rank",
+    "Baker-Campbell-Hausdorff",
+    "Rankin lower bounds",
+    "Shannon entropy",
+    "Lean 4"
+  ]
+}

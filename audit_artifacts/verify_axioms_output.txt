@@ -1,0 +1,91 @@
+'CampaignV66.QRat.geom_tail_nat_bound' depends on axioms: [propext, Quot.sound]
+'CampaignV66.FinSumCore.nat_weighted_am_gm' depends on axioms: [propext, Quot.sound]
+'CampaignV66.GowersAllK.gvn_general_slopes_all_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignV66.GowersAllK.gowers_1998_u3_gvn_4ap_zmod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignV66.GowersAllK.gowers_2001_all_k_gvn_zmod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignV66.GowersAllK.ap4_telescoping_identity' depends on axioms: [propext, Quot.sound]
+'CampaignV66.GowersAllK.ap4_deviation_controlled_by_u3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignV66.F5GoldenM03.parseval_f5_ztau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignV66.F5GoldenM03.fourth_moment_eq_u2_f5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignV66.F5GoldenM03.gowers_1998_prop53_u3_energy_f5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignV66.F5GoldenM03.odd_prime_quadratic_integration' depends on axioms: [propext, Quot.sound]
+'CampaignV66.F5GoldenM03.group_hom_kernel_card_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignV66.F5GoldenM03.quadratic_rank_regularization_2dR_codim' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CampaignV66.F5GoldenM03.m03_quasipoly_r4_f5_reduction' does not depend on any axioms
+'CampaignV66.NilBohrUT4.exact_all_k_zero_wrap_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignV66.NilBohrUT4.zero_wrap_sharp_counterexample' depends on axioms: [propext, Quot.sound]
+'CampaignV66.NilBohrUT4.carry_cocycle_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignV66.NilBohrUT4.bracket_quadratic_third_deriv_vanishes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CampaignV66.NilBohrUT4.bohr_interior_k_fold_containment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignV66.NilBohrUT4.bourgain_regular_bohr_existence' depends on axioms: [propext, Quot.sound]
+'CampaignV66.NilBohrUT4.bourgain_two_sided_regular_bohr_shell' depends on axioms: [propext, Quot.sound]
+'CampaignV66.NilBohrUT4.UT4.step3_nilpotent_g4_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignV66.NilBohrUT4.UT4.step3_bch_exact_integer_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignV66.NilBohrUT4.UT4.ut4_degree1_leibman_vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignV66.NilBohrUT4.killer_ab_multiplicative_vs_additive_separation' depends on axioms: [propext, Quot.sound]
+'CampaignV66.TensorRankM04.lovett_2019_arank_le_prank_order3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignV66.TensorRankM04.infinite_strict_arank_lt_prank_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CampaignV66.TensorRankM04.cubic_polarization_exact' depends on axioms: [propext, Quot.sound]
+'CampaignV66.TensorRankM04.single_atom_conditioned_cubic_rank_no_cascade' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CampaignV66.TensorRankM04.m04_r5_f7_reduction' does not depend on any axioms
+'CampaignV66.Tier7Erdos142.apFree_mono' does not depend on any axioms
+'CampaignV66.Tier7Erdos142.tier7_stage_logs_certified' depends on axioms: [propext, Quot.sound]
+'CampaignV66.Tier7Erdos142.tier7_all_64_lengths_k65_to_128_certified' depends on axioms: [propext, Quot.sound]
+'CampaignV66.Tier7Erdos142.all_p_separable_convex_curvature_lock' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CampaignV66.Tier7Erdos142.separable_convex_shell_ratio_lock' depends on axioms: [propext, Quot.sound]
+'CampaignV66.Tier7Erdos142.dyadic_abel_inv_sq_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignV66.Tier7Erdos142.harmonic_dyadic_diverges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignV66.Tier7Erdos142.harmonic_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignV66.Tier7Erdos142.kelley_meka_theta3_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignV66.CornersNOF.corners_z7_lower_bound_22' depends on axioms: [propext, Quot.sound]
+'CampaignV66.CornersNOF.corners_z7_upper_bound_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignV66.CornersNOF.corners_z7_exact_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignV66.CornersNOF.corners3_z4_lower_41' depends on axioms: [propext, Quot.sound]
+'CampaignV66.CornersNOF.corners3_z2_lower_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignV66.CornersNOF.corners3_z2_upper_6' depends on axioms: [propext, Quot.sound]
+'CampaignV66.CornersNOF.all_dim_box_norm_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignV66.CornersNOF.ajtai_szemeredi_d_corner_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignV66.CornersNOF.cfl_4player_nof_communication_bridge' depends on axioms: [propext, Quot.sound]
+'CampaignV66.EntropyPeluseDuality.shannon_mutual_information_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CampaignV66.EntropyPeluseDuality.shannon_submodularity_conditional_mi_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CampaignV66.EntropyPeluseDuality.ggmt_sumset_entropy_fibring' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CampaignV66.EntropyPeluseDuality.freiman_z_doubling_chain' depends on axioms: [propext, Quot.sound]
+'CampaignV66.EntropyPeluseDuality.peluse_2019_annals_pet_u3_control_fp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CampaignV66.EntropyPeluseDuality.gowers_self_dual_pairing' depends on axioms: [propext, Quot.sound]
+'CampaignV66.EntropyPeluseDuality.uSum_phase_invariant_all_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CampaignV66.EntropyPeluseDuality.uSum_linear_sign_gauge_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CampaignV66.EntropyPeluseDuality.ut4Lie_jacobi_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignV66.NonVacuity.nonvacuity_m03_spec' depends on axioms: [propext, Quot.sound]
+'CampaignV66.NonVacuity.nonvacuity_m04_spec' depends on axioms: [propext, Quot.sound]
+'CampaignV66.NonVacuity.nonvacuity_peluse_f5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignV66.NonVacuity.nonvacuity_cfl_nof_z2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CampaignV66.AdversarialTests.adversarial_z7_23_forces_corner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CampaignV66.AdversarialTests.adversarial_ut4_strictly_step3_nonabelian' does not depend on any axioms
+'CampaignV66.AdversarialTests.adversarial_shannon_mi_strictly_positive_correlated' does not depend on any axioms
+'CampaignV66.AdversarialTests.adversarial_sepTensor_f5_not_rank1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

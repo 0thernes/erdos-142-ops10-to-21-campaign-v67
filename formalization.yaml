@@ -1,0 +1,35 @@
+schema_version: "0.4"
+id: erdos-142-ops10-to-21-campaign-v67
+title: >-
+  Erdős #142 Campaign v67: Zero-Mathlib Lean 4.36.0 Frontier Formalization
+  Across Battle Operations OP-10 through OP-21 (Peluse Annals PET U³,
+  Pure-Kernel c₂(ℤ/7ℤ) = 22, Golden-Ratio 𝔽₅ⁿ Gowers Prop 5.3, Lovett
+  arank ≤ prank & Strict Separation, Step-3 UT₄(ℤ) BCH, Tier-7 Rankin
+  k = 65..128, and Pure-Integer Shannon/GGMT Entropy)
+version: "1.0.0"
+date: "2026-12-23"
+authors:
+  - name: Alexander Stephen Donahue
+    orcid: "0009-0006-8168-9648"
+    affiliation: Independent Researcher, Spokane, WA, USA
+    email: 0_0@0thernes.art
+license: Apache-2.0
+lean_toolchain: "leanprover/lean4:v4.36.0"
+mathlib: false
+challenge_module: Challenge
+solution_module: Solution
+axiom_audit_module: VerifyAxioms
+permitted_axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+msc2020:
+  - "11B25"
+  - "11B30"
+  - "11P99"
+  - "05D10"
+  - "68V20"
+status:
+  parent_open_problem: "Erdős Problem #142 (OPEN WORLDWIDE)"
+  formalized_theorems: "100% kernel-verified with zero sorry, zero admit, zero native_decide"
+  peer_review: "Not peer reviewed"

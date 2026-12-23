@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4.36.0 formalization or monograph, please cite it as below."
+title: >-
+  Erdős #142 Campaign v67: Zero-Mathlib Lean 4.36.0 Frontier Formalization
+  Across Battle Operations OP-10 through OP-21
+version: 1.0.0
+date-released: 2026-12-23
+license: Apache-2.0
+authors:
+  - family-names: Donahue
+    given-names: Alexander Stephen
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+    email: "0_0@0thernes.art"
+url: "https://0thernes.art"
+repository-code: "https://github.com/0thernes/erdos-142-ops10-to-21-campaign-v67"
+keywords:
+  - Erdos problem 142
+  - arithmetic progressions
+  - Gowers uniformity norms
+  - polynomial Szemeredi theorem
+  - Peluse PET induction
+  - corners problem
+  - partition rank
+  - analytic rank
+  - Baker-Campbell-Hausdorff
+  - Rankin lower bounds
+  - Lean 4
+  - formal verification
